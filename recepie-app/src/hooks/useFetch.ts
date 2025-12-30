@@ -1,11 +1,6 @@
 
 import {useState,useEffect} from "react";
 
-
-
-
-
-
 const useFetch=<T>(url:string)=>{
 const [data, setData] = useState<T|null>(null);
 const [error, setError] = useState<Error | null>(null);

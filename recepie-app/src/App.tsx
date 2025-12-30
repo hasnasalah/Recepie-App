@@ -5,6 +5,7 @@ import CategoryPage from "./pages/CategoryPage";
 import RecipieDetailPage from "./pages/RecepieDetail";
 import FavPage from "./pages/FavoritesPage";
 import NavBar from "./component/NavBar";
+import SearchPage from "./pages/SearchPage";
 
 function App() {
 
@@ -13,9 +14,11 @@ function App() {
     <NavBar/>
      <Routes>
   <Route path="/" element={<HomePage/>}/>
-  <Route path="/category/:categoryName" element={<CategoryPage/>}/>
-  <Route path="/recepie/:recepieID" element={<RecipieDetailPage/>}/>
-  <Route path="/favotite" element={<FavPage/>} />
+   <Route path="/home" element={<HomePage/>}/>
+   <Route path="/category/:categoryName" element={<CategoryPage/>}/>
+  <Route path="/favorite" element={<FavPage/>} />
+  <Route path="/search" element={<SearchPage/>}/>
+  <Route path="/recipe/:mealId" element={<RecipieDetailPage/>}/>
 
 
 
