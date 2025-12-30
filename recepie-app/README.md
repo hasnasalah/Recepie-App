@@ -1,73 +1,68 @@
-# React + TypeScript + Vite
+# Recipe App 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript recipe application that allows users to lookup meals by category, search for recipes, view detailed recipe details, and save favorite meals.  
+The app uses data from **TheMealDB API** and showing routing, custom hooks, state management, and reusable components.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- lookup recipes by category
+- Search for meals
+- View detailed recipe page
+- Add and remove recipes from favorites
+- navigation using React Router
+- Loading and error handling
+-  component structure
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## Technologies Used
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- React Router
+- Custom React Hooks
+- Context API
+- CSS
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project Structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- `pages/` – Page-level components (Home, Category, Search, Recipe Detail, Favorites)
+- `components/` – Reusable UI components
+- `hooks/` – Custom hooks (e.g. `useFetch`)
+- `context/` – Global state management (Favorites)
+- `types/` – Shared TypeScript types
+- `css/` – Styling files
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Reflection
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 1. The most challenging part of the project
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The most challenging part of this project was handling **routing with dynamic parameters and API edge cases at the same time**. managing routes like `/recipe/:mealId` while also handling API responses where the data could be `null` required careful conditional checks.  
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+I learned the importance of:
+- check routes are correct to avoid “No routes matched location” errors
+- check for `null` API responses to avoid crashes
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+This challenge helped me improve my debugging skills and better understand API behavior.
+
+---
+
+### 2. Design decision explanation
+
+One important design decision I made was creating a **custom `useFetch` hook** instead of fetching data directly inside each component.
+
+I chose this approach because:
+- It keeps components clean and focused on UI logic
+- It avoids duplicating fetch, loading, and error-handling logic
+
+Similarly, I used **Context API** for managing favorite recipes so that favorites could be accessed and updated from multiple pages without prop drilling.
+
+## Future Improvements
+
+- Improve UI styling and responsiveness
+- Add pagination or infinite scrolling
+- Enhance error messages and empty states
+
+**Hasna Ben Jillali**  
+ ## Aknowlege
+ I would like to thank my friend **Shakira** for her help with the logic used to handle the ingredients and measurements arrays in the recipe detail page.
